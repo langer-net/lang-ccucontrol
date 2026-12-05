@@ -1,0 +1,15 @@
+[workspace]
+members = ["crates/*"]
+resolver = "3"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+
+[workspace.dependencies]
+lang-ccu = { path = "crates/lang-ccu" }
+lang-log = { path = "crates/lang-log" }
+lang-utils = { path = "crates/lang-utils" }
+lang-xml = { path = "crates/lang-xml" }
+lang-json = { path = "crates/lang-json" }
+lang-http = { path = "crates/lang-http" }

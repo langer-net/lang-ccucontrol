@@ -1,0 +1,7 @@
+[package]
+name = "lang-json"
+description = "JSON parser and serializer."
+version.workspace = true
+edition.workspace = true
+
+[dependencies]

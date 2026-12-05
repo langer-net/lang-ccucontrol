@@ -1,0 +1,8 @@
+[package]
+name = "lang-xml"
+description = "XML parser and writer."
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+lang-utils.workspace = true

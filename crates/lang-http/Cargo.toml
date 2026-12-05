@@ -1,0 +1,8 @@
+[package]
+name = "lang-http"
+description = "HTTP/1.1 client and server."
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+lang-log.workspace = true

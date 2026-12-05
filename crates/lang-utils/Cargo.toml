@@ -1,0 +1,7 @@
+[package]
+name = "lang-utils"
+description = "Small shared helpers: base64, PRNG, ISO-8859-1 decoding."
+version.workspace = true
+edition.workspace = true
+
+[dependencies]

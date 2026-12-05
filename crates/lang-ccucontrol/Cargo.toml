@@ -1,0 +1,8 @@
+[package]
+name = "lang-ccucontrol"
+description = "HomeMatic CCU control binary."
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+lang-ccu.workspace = true

@@ -1,0 +1,12 @@
+[package]
+name = "lang-ccu"
+description = "HomeMatic CCU client: XML-RPC and JSON-RPC on top of the lang-* libraries."
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+lang-http.workspace = true
+lang-json.workspace = true
+lang-log.workspace = true
+lang-utils.workspace = true
+lang-xml.workspace = true

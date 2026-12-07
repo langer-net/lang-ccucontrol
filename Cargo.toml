@@ -13,3 +13,4 @@ lang-utils = { path = "crates/lang-utils" }
 lang-xml = { path = "crates/lang-xml" }
 lang-json = { path = "crates/lang-json" }
 lang-http = { path = "crates/lang-http" }
+lang-devccu = { path = "crates/lang-devccu" }

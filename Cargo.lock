@@ -21,6 +21,10 @@ dependencies = [
 ]
 
 [[package]]
+name = "lang-devccu"
+version = "0.1.0"
+
+[[package]]
 name = "lang-http"
 version = "0.1.0"
 dependencies = [

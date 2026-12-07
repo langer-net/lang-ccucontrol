@@ -1,0 +1,6 @@
+[package]
+name = "lang-devccu"
+description = "Test fixture: runs godevccu, a simulated HomeMatic CCU, on system-picked ports."
+version.workspace = true
+edition.workspace = true
+publish = false

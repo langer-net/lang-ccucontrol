@@ -1,0 +1,50 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+VERSION=0.16.0
+
+case "$(uname -s)" in
+Darwin) os=darwin ;;
+Linux) os=linux ;;
+*) echo "godevccu: unsupported OS $(uname -s)" >&2; exit 1 ;;
+esac
+case "$(uname -m)" in
+x86_64 | amd64) arch=amd64 ;;
+arm64 | aarch64) arch=arm64 ;;
+*) echo "godevccu: unsupported architecture $(uname -m)" >&2; exit 1 ;;
+esac
+
+case "$os-$arch" in
+darwin-arm64) sha256=92882545969091f36f1af226afae9d71422fcb9d9d6cee352199c08b9483b3bd ;;
+darwin-amd64) sha256=dc51e1bd8729562cd272284c37fe90655bc06cbfac8bf1222fd3091dd2ea3fa1 ;;
+linux-amd64) sha256=b92fc4e45d4a737f82cb4905a4f8c6d94c4a0a5de59d55784eb5b2bbc533babd ;;
+linux-arm64) sha256=643d9bcf516af4cc074c569b725fc468b7c69e11b3339d8e881273effee68fa9 ;;
+esac
+
+asset="godevccu-v$VERSION-$os-$arch"
+dir="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)/target/tools"
+bin="$dir/$asset"
+
+if [[ ! -x "$bin" ]]; then
+	mkdir -p "$dir"
+	tmp="$(mktemp "$dir/.$asset.XXXXXX")"
+	trap 'rm -f "$tmp"' EXIT
+	url="https://github.com/SukramJ/godevccu/releases/download/v$VERSION/$asset"
+	echo "godevccu: downloading $url" >&2
+	curl --fail --silent --show-error --location --connect-timeout 30 \
+		--speed-limit 1024 --speed-time 30 --output "$tmp" "$url"
+	if command -v sha256sum >/dev/null; then
+		actual="$(sha256sum "$tmp" | cut -d' ' -f1)"
+	else
+		actual="$(shasum -a 256 "$tmp" | cut -d' ' -f1)"
+	fi
+	if [[ "$actual" != "$sha256" ]]; then
+		echo "godevccu: checksum mismatch for $asset: expected $sha256, got $actual" >&2
+		exit 1
+	fi
+	chmod 755 "$tmp"
+	mv -f "$tmp" "$bin"
+	trap - EXIT
+fi
+
+exec "$bin" "$@"

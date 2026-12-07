@@ -1,4 +1,4 @@
-# lang-ccucontrol
+# lang-ccugateway
 Project for HomeMatic
 
 ## Testing against a simulated CCU

@@ -14,7 +14,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "lang-ccucontrol"
+name = "lang-ccugateway"
 version = "0.1.0"
 dependencies = [
  "lang-ccu",

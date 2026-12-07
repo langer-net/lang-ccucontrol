@@ -1,6 +1,6 @@
 [package]
-name = "lang-ccucontrol"
-description = "HomeMatic CCU control binary."
+name = "lang-ccugateway"
+description = "HomeMatic CCU gateway binary."
 version.workspace = true
 edition.workspace = true
 
